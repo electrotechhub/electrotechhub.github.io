@@ -1,0 +1,20 @@
+ELECTRO TECH HUB — EMAIL LOGIN / REGISTRATION
+===========================================
+Your website URL remains https://electrotechhub.github.io/
+
+1. Open https://console.firebase.google.com/ and sign in with your own Google account.
+2. Create a project (for example Electro Tech Hub), or use your existing project. Google Analytics is optional.
+3. Project overview > Add app > Web (</>) > Register app. Firebase Hosting is not needed because your website is on GitHub Pages.
+4. In Project settings > General > Your apps > SDK setup and configuration, copy the firebaseConfig object from the web app configuration.
+5. DONE: firebase-config.js is populated with the supplied Electro Tech Hub web app config. Do not use or share service-account private keys, account passwords or OTPs. Firebase web client config is public by design.
+6. Build > Authentication > Get started > Sign-in method > Email/Password > Enable (not Email link) > Save.
+7. Authentication > Settings > Authorized domains > Add domain > electrotechhub.github.io (no https:// or slash).
+8. Upload the four files index.html, account.html, account.js and firebase-config.js to the same folder as the current index.html in your GitHub repository. Replace only index.html; preserve existing tutorial files. Commit changes and allow GitHub Pages to deploy.
+9. Visit https://electrotechhub.github.io/account.html and test Registration using an email you own. Open the verification email, then return to My Account and Refresh. Test logout, login and Forgot password. If email does not appear, check spam and Firebase authentication quotas/settings.
+10. Firebase Console > Authentication > Users displays registered accounts and verification status. Use your own authorized Firebase project access to administer users. Passwords are not available in this user list.
+
+NOTES
+- Accounts use Firebase Authentication, not a fake localStorage user database. Existing tutorials, notes, and calculators remain public. Email verification is shown in the profile; it does not restrict public pages. GitHub Pages alone cannot enforce private access to static HTML. Use a protected backend and server-side access rules if you later need private student content.
+- The supplied Firebase configuration is now present. Email/password provider, authorized domain, production deployment and real account testing still require your own setup. The existing authentication SDK version is retained; no additional Analytics instance is initialized.
+- Configure your Firebase project password policy, email enumeration protection, quotas and billing limits as appropriate. Review privacy disclosures and your obligations before collecting personal data. No database is needed for this initial email/password login.
+- Official instructions: https://firebase.google.com/docs/auth/web/password-auth and https://firebase.google.com/docs/web/setup
