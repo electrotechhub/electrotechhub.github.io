@@ -1,0 +1,9 @@
+ELECTRO TECH HUB | Advanced SEO update
+
+Back up your current GitHub repository. Extract this ZIP. Upload electronics-projects.html, sitemap.xml, robots.txt and the entire projects/ folder to your existing repository root. Preserve every nested folder. Do not delete or replace other files; no changes to index.html, dashboard, Firebase, notes or calculators are included. robots.txt matches your earlier screenshot and may be left as-is if unchanged.
+
+For 300+ files, desktop Git or GitHub Desktop is easier. GitHub web upload supports up to 100 files at once; preserve category directories when uploading in batches. Do not upload the ZIP itself. UPLOAD-SEO.txt is instructions only.
+
+After Pages deployment, open https://electrotechhub.github.io/electronics-projects.html and click a project. Verify https://electrotechhub.github.io/sitemap.xml loads, then submit sitemap.xml in Google Search Console. Check a new project URL with URL Inspection. Google indexing/ranking is not guaranteed.
+
+300 original records, including 175 example programs, 28 integration snippets, 1 pseudocode entry and 96 hardware-only circuits, were migrated, not rewritten or hardware/compile validated. The 13 existing URLs were copied from the previous sitemap; live availability was not independently verified.
