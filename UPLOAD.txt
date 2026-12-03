@@ -1,11 +1,7 @@
-Electro Tech Hub — email login access update
+Electro Tech Hub — Public access update
 
-Upload all HTML and JS files in this ZIP to your existing GitHub Pages repository root. Replace matching files; do not delete other files (contact, privacy, images, etc.). Back up the current repository first. Firebase project and user accounts stay unchanged.
+Back up your current repository. Extract this ZIP and upload all HTML and JS files into the existing repository root, replacing matching filenames. Do not delete other files.
 
-Home: one main Student Dashboard button, All Electronics Projects, Study Notes, Calculators, About Website and Founder. The new projects page starts with six project plans and links to existing tutorials.
+All learning resources and dashboard are public. Guest bookmarks are saved locally on the device separately from signed-in bookmarks. Personal account profile and account settings remain optional and require login to manage a real account. Firebase project and existing accounts stay unchanged.
 
-Email login is checked on the dashboard, resource library, project page, all six tutorial HTML files and four study notes. A signed-out visitor is redirected to account.html; after login, returns to the requested page. Registration retains the email verification workflow and provides a Continue link. Verification is not mandatory for access.
-
-IMPORTANT: GitHub Pages serves static HTML publicly. These checks are browser-level only, not secure content authorization. Source or disabled/modified JS can bypass them. For real protection move content behind an authenticated server or protected Firebase Storage with security rules; do not put private content in public GitHub Pages.
-
-After deploying, test in incognito: click each category, login, check return, open direct tutorial URL while logged out, logout, check notes print and calculator. Existing account.js and firebase-config.js are included with your existing project config.
+Test in incognito: homepage, project links, all tutorials and study notes, calculator inputs, printing, guest dashboard and bookmarks. Optional login and profile should still work. No Firebase console changes are needed.
