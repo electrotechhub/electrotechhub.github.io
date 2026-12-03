@@ -2,4 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://electrotechhub.github.io/</loc></url>
   <url><loc>https://electrotechhub.github.io/arduino-uno.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/esp32-iot.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/pcb-design-kicad.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/robotics-motor-control.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/sensors-automation.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/electronics-components.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/8051-microcontroller.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/embedded-systems.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/optical-communication.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/basic-electronics.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/electronics-projects.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/resources.html</loc></url>
 </urlset>
