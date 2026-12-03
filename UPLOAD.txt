@@ -1,1 +1,11 @@
-Upload index.html, resources.html, dashboard.html, dashboard.js, dashboard-nav.js, home-nav.js to the root of the existing GitHub Pages repository. Keep account.html, account.js, firebase-config.js, all tutorial and study-note HTML files, privacy and contact pages unchanged. Resources remain public via direct links. Dashboard requires an existing Firebase session. Back up deployed files first.
+Electro Tech Hub — email login access update
+
+Upload all HTML and JS files in this ZIP to your existing GitHub Pages repository root. Replace matching files; do not delete other files (contact, privacy, images, etc.). Back up the current repository first. Firebase project and user accounts stay unchanged.
+
+Home: one main Student Dashboard button, All Electronics Projects, Study Notes, Calculators, About Website and Founder. The new projects page starts with six project plans and links to existing tutorials.
+
+Email login is checked on the dashboard, resource library, project page, all six tutorial HTML files and four study notes. A signed-out visitor is redirected to account.html; after login, returns to the requested page. Registration retains the email verification workflow and provides a Continue link. Verification is not mandatory for access.
+
+IMPORTANT: GitHub Pages serves static HTML publicly. These checks are browser-level only, not secure content authorization. Source or disabled/modified JS can bypass them. For real protection move content behind an authenticated server or protected Firebase Storage with security rules; do not put private content in public GitHub Pages.
+
+After deploying, test in incognito: click each category, login, check return, open direct tutorial URL while logged out, logout, check notes print and calculator. Existing account.js and firebase-config.js are included with your existing project config.
