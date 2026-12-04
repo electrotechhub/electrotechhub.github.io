@@ -384,4 +384,16 @@
   <url><loc>https://electrotechhub.github.io/analog-analog-filters.html</loc></url>
   <url><loc>https://electrotechhub.github.io/analog-voltage-regulators.html</loc></url>
   <url><loc>https://electrotechhub.github.io/analog-thyristors.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-embedded-fundamentals.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-8051-architecture.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-8051-pins.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-8051-sfr.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-8051-addressing.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-8051-timers.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-8051-interrupts.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-serial-interfaces.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-arduino-uno.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-esp32.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-adc-pwm.html</loc></url>
+  <url><loc>https://electrotechhub.github.io/mcu-rtos.html</loc></url>
 </urlset>
