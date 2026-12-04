@@ -630,4 +630,49 @@
   <url>
     <loc>https://electrotechhub.github.io/project-esp32-touch.html</loc>
   </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-fundamentals.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-setup.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-schematic.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-symbols.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-footprints.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-custom-footprint.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-erc.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-placement.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-routing.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-ground-power.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-drc.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-manufacturing.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-led-board.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-mosfet-board.html</loc>
+  </url>
+  <url>
+    <loc>https://electrotechhub.github.io/pcb-course-sensor-board.html</loc>
+  </url>
 </urlset>
