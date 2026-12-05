@@ -3,3 +3,19 @@
 
 /* Load shared optional analytics preferences. */
 (function(){if(typeof document==='undefined'||document.getElementById('eth-analytics-loader'))return;const s=document.createElement('script');s.id='eth-analytics-loader';s.src='/analytics.js';s.async=true;document.head.appendChild(s);})();
+
+/* Site-wide policy links, preserving existing footer and analytics controls. */
+(function(){
+  if(typeof document==='undefined')return;
+  function addPolicyLinks(){
+    const foot=document.querySelector('footer .wrap')||document.querySelector('footer');
+    if(!foot)return;
+    [['/terms.html','Terms & Conditions'],['/disclaimer.html','Disclaimer']].forEach(function(item){
+      const exists=Array.from(foot.querySelectorAll('a[href]')).some(function(a){try{return new URL(a.href,document.baseURI).pathname===item[0];}catch(_){return false;}});
+      if(exists)return;
+      foot.appendChild(document.createTextNode(' · '));
+      const a=document.createElement('a');a.href=item[0];a.textContent=item[1];foot.appendChild(a);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addPolicyLinks,{once:true});else addPolicyLinks();
+})();
