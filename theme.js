@@ -19,3 +19,18 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addPolicyLinks,{once:true});else addPolicyLinks();
 })();
+
+/* Shared professional profile link; preserves static links and avoids duplicates. */
+(function(){
+  if(typeof document==='undefined')return;
+  function addLinkedIn(){
+    const foot=document.querySelector('footer .wrap')||document.querySelector('footer');
+    if(!foot)return;
+    const url="https://www.linkedin.com/in/abhishek-chaurasiya-7b4b073a4/";
+    if(Array.from(foot.querySelectorAll('a[href]')).some(a=>a.href===url))return;
+    const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Founder on LinkedIn ↗';
+    foot.appendChild(document.createTextNode(' · '));foot.appendChild(a);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLinkedIn,{once:true});else addLinkedIn();
+})();
+
