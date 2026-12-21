@@ -1,0 +1,68 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify published pages and notify IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          from pathlib import Path
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          host = "electrotechhub.github.io"
+          root = "https://" + host + "/"
+          key = "f7ecb3b9722e487bbc545683381e618d"
+          location = root + key + ".txt"
+          with urlopen(location, timeout=20) as response:
+              assert response.read().decode("utf-8-sig").strip() == key, "Key mismatch"
+          before = os.getenv("BEFORE")
+          if before and before.strip("0"):
+              files = subprocess.check_output(["git","diff","--name-only","--no-renames","-z",before,"HEAD","--","*.html"]).decode().split("\0")
+          else:
+              files = ["index.html","projects.html","founder.html","contact.html"]
+          pages = {root + ("" if f == "index.html" else quote(f)): Path(f) for f in files if f and f not in ("404.html","thank-you.html") and not f.startswith(".")}
+          if not pages:
+              raise SystemExit(0)
+          pending = dict(pages)
+          for attempt in range(12):
+              for url, path in list(pending.items()):
+                  try:
+                      with urlopen(url, timeout=12) as response:
+                          if path.is_file() and response.read().strip() == path.read_bytes().strip():
+                              del pending[url]
+                  except HTTPError as exc:
+                      if exc.code in (404,410) and not path.exists():
+                          del pending[url]
+                  except (URLError, TimeoutError):
+                      pass
+              if not pending:
+                  break
+              time.sleep(20)
+          ready = [url for url in pages if url not in pending]
+          if ready:
+              payload = dict(host=host,key=key,keyLocation=location,urlList=ready)
+              req = Request("https://api.indexnow.org/indexnow",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json; charset=utf-8"})
+              with urlopen(req,timeout=30) as response:
+                  print("IndexNow HTTP",response.status,"URLs:",ready)
+                  assert response.status in (200,202)
+          if pending:
+              raise SystemExit("Deployment not confirmed: " + str(list(pending)))
+          PY
+
+
