@@ -105,7 +105,7 @@
  }
  if('serviceWorker' in navigator&&location.protocol!=='file:'){
    navigator.serviceWorker.register('/study-worker.js').catch(()=>{if($('#offline-status'))$('#offline-status').textContent='Offline mode unavailable.'});
-   navigator.serviceWorker.ready.then(()=>{if($('#offline-status'))$('#offline-status').textContent='Available offline · Home, Hindi notes, circuit lab and quiz.'});
+   navigator.serviceWorker.ready.then(()=>{if($('#offline-status'))$('#offline-status').textContent='Available offline · Home, hardware photos, Hindi notes, circuit lab and quiz.'});
  }
  const install=$('#install-app');
  if(install){
