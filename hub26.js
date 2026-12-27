@@ -8,7 +8,7 @@
  const sub=make('div','');
  extras.append(summary,sub);
  for(const a of [...nav.children]){
-   if(['founder.html','contact.html','about.html','pcb.html'].includes(a.getAttribute('href')))sub.append(a);
+   if(['founder.html','contact.html','about.html','pcb.html'].includes(a.getAttribute('href').replace(/^\//,'')))sub.append(a);
  }
  nav.append(extras);
  const compact=matchMedia('(max-width:1019px)');
@@ -67,7 +67,7 @@
    field.oninput();
    return;
  }
- if(!$('#study-count,#project-count,#count'))return;
+ if(!$('#study-count,#project-count,.tool'))return;
  const field=$('main input[type=search]'), filters=[...document.querySelectorAll('main select')];
  const count=$('#study-count,#project-count,#count'), reset=make('button','Clear filters');
  reset.className='reset';count.after(reset);

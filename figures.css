@@ -1,0 +1,71 @@
+.visual,.bench-note{margin:18px 0 28px;border:1px solid #809bc966;border-radius:18px;padding:clamp(13px,2.5vw,24px);background:linear-gradient(120deg,#477cd40c,#3ab8b00e);max-width:100%;min-width:0}
+.visual figure,.hardware figure{margin:0}
+.visual h2,.visual h3,.bench-note h2,.hardware h2{font-size:clamp(19px,2.1vw,25px);letter-spacing:-.035em;line-height:1.25;margin:6px 0 14px!important}
+.visual small,.bench-note small,.hardware small{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.visual .plate,.visual img,.hardware img,.photo-strip img{display:block;width:100%;height:auto;object-fit:contain;background:#f8fbff;border-radius:13px}
+.visual img{max-height:310px}
+.visual figcaption,.visual p,.bench-note p{font-size:16px;line-height:1.65;margin:12px 0;max-width:78ch}
+.visual details{border-top:1px solid #7d99c65e;padding-top:12px}
+.visual summary{cursor:pointer;font-weight:650;line-height:1.65}
+.visual summary[lang=hi]{font-size:18px}
+.visual button,.reference-photo button,.hardware button{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;color:var(--blue,#63dfcd);font-size:14px;font-weight:650;background:transparent;border:1px solid #849abd88;border-radius:10px;cursor:pointer;margin-top:10px}
+[data-theme=light] :is(.visual,.reference-photo,.hardware) button{color:#1749b5}
+.visual small a,.visual figcaption a,.hardware a{overflow-wrap:anywhere}
+dialog.enlarge{border:none;border-radius:18px;background:#f8fbff;color:#0e2144;width:min(94vw,1130px);padding:16px;max-height:94dvh}
+.enlarge::backdrop{background:#061431da}
+.enlarge form{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.enlarge form button{color:white;background:#2059dc;border:none;padding:11px 16px;font-weight:650;border-radius:10px;cursor:pointer}
+.enlarge img{max-height:72vh;max-width:100%;width:auto;height:auto;margin:auto;display:block}
+.enlarge svg{display:block;width:100%;min-width:600px}
+.enlarge div{overflow:auto}
+.hardware{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.hardware img{height:210px}
+.hardware .card{padding:16px;display:flex;flex-direction:column}
+.hardware h2{font-size:19px;margin-top:14px!important}
+.hardware .card[hidden]{display:none}
+.hardware footer{border:0;background:transparent;margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;gap:10px;flex-wrap:wrap}
+.hardware p{font-size:15px;margin:0 0 8px}
+.photo-strip{margin:10px 0 36px}
+.photo-strip .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.photo-strip .strip a{padding:11px;text-align:center;border-radius:15px;background:var(--surface);border:1px solid var(--line);font-weight:650;font-size:16px;line-height:1.4}
+.photo-strip img{height:148px;margin-bottom:10px}
+.visual-index{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.visual-index a{font-weight:650;padding:7px 12px;border:1px solid #8294b565;border-radius:24px;font-size:14px}
+.component img{height:170px;width:100%;object-fit:contain;border-radius:10px;background:#f8fbff;margin-bottom:9px}
+.vis-filter{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.vis-filter input{max-width:580px}
+.vis-filter label{flex:1;min-width:min(230px,100%)}
+.visual table{width:100%;table-layout:fixed;border-collapse:collapse;overflow-wrap:anywhere;font-size:15px}
+.visual :is(td,th){padding:8px;text-align:left;border-bottom:1px solid #7d99c65e}
+.visual .cur{font-weight:750;background:#4889e61f}
+.visual select{display:block;max-width:100%;padding:9px;font:inherit;background:var(--surface,#102236);color:inherit;border:1px solid #8099ba;border-radius:9px}
+.visual .scale{display:block;height:7px;background:#4e89ed;border-radius:5px;margin-top:6px}
+.visual .cur .scale{background:#11a982}
+main .study-article,main .pcb-article,main .project-article{margin-inline:auto}
+main:has(.study-article),main:has(.pcb-article),main:has(.project-article),main:has(.component-sheet){max-width:980px}
+main :is(.study-article,.pcb-article,.project-article,.component-sheet){line-height:1.76}
+main :is(.study-article,.pcb-article,.project-article,.component-sheet) p{max-width:78ch}
+@media(max-width:720px){.photo-strip .strip{grid-template-columns:1fr 1fr;gap:11px}.photo-strip img{height:110px}.photo-strip .strip a{font-size:14px}.visual .plate{min-height:90px}.visual .plate+button{margin-bottom:4px}.visual{padding:12px}.visual figcaption,.visual p{font-size:15px}.visual td,.visual th{padding:6px 4px}.photo-strip .dir-heading{flex-wrap:wrap;gap:6px}}
+@media print{.visual button,.hardware button,.reference-photo button{display:none}.visual,.bench-note{break-inside:avoid}}
+.byline{font-size:13px;overflow-wrap:anywhere;margin-block:9px}
+.hardware .related{display:grid;gap:6px;margin-top:12px;font-weight:600;font-size:14px}
+.hardware summary{cursor:pointer}
+.hardware article{scroll-margin-top:12px}
+.hardware article:target{outline:3px solid var(--blue)}
+.photo-strip .strip>div>a{display:block}
+.photo-strip .strip a.attr{font-size:12px;border:none;background:none;font-weight:500;padding:5px}
+@media(max-width:850px){.home .photo-strip{order:2}}
+main #compare-values{max-width:760px}
+main #compare-values h2{font-size:22px}
+main .component-sheet{margin-top:18px}
+@media(max-width:650px){main .study-article,main .pcb-article,main .project-article,main .component-sheet{padding:16px;overflow-wrap:anywhere}main .visual h2{font-size:20px}main .chapter-links,.pcb-nav,.project-nav{flex-wrap:wrap}}
+
+.identify img{margin:16px auto 8px;max-height:240px}
+.identify #options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px;margin:16px 0}
+.identify button{justify-content:center;margin:0;min-height:48px}
+.identify button:disabled{opacity:.75}
+.identify button[data-right]{background:#06684f;color:white!important;opacity:1}
+.identify button[data-wrong]{background:#9d2638;color:white!important}
+.identify button[hidden]{display:none}
+.identify #round{font-weight:650}
+.component select,main:has(.component) #category{font:inherit;max-width:100%;padding:10px;border-radius:8px}

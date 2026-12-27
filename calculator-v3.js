@@ -137,3 +137,47 @@ if(typeof module!=='undefined')module.exports=tools;
  function ready(){load('student.js','eth-student')}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();
+
+/* Evaluate three nearby input values with the same model as the calculator. */
+if(form&&typeof document!=='undefined'){
+ const t=tools[form.dataset.id];
+ const panel=document.createElement('section');
+ panel.className='visual';panel.id='compare-values';
+ panel.innerHTML='<small>Explore the formula</small><h2>What changes the result?</h2><label>Vary one input<select></select></label><p>All other inputs stay fixed. Bars compare output magnitudes. The numbers include the sign.</p><div aria-live="polite"></div>';
+ form.closest('.layout').after(panel);
+ const sel=panel.querySelector('select'),body=panel.querySelector('div');
+ for(const key of t.keys)sel.add(new Option(form.elements[key].parentElement.textContent.trim(),key));
+ function show(){
+   const input=Object.fromEntries(t.keys.map(k=>[k,Number(form.elements[k].value)]));
+   if(!form.matches(':valid')||!Number.isFinite(t.run(input))){
+     body.textContent='Enter valid inputs to compare results.';return;
+   }
+   const key=sel.value,x=input[key],delta=x*.1;
+   const discrete=t.run.toString().includes('floor('+key+')');
+   const points=discrete?(x>1?[x-1,x,x+1]:[x,x+1,x+2]):x?[x-delta,x,x+delta]:[0,0.5,1];
+   const pairs=points.map(v=>[v,t.run({...input,[key]:v})]);
+   const max=Math.max(0,...pairs.map(([v,y])=>Number.isFinite(y)?Math.abs(y):0));
+   const table=document.createElement('table');
+   const header=table.createTHead().insertRow();
+   for(const label of ['Input','Output ('+t.unit+')']){const th=document.createElement('th');th.textContent=label;header.append(th)}
+   const rows=table.createTBody();
+   for(const [v,y] of pairs){
+     const row=rows.insertRow();
+     const cell=row.insertCell();cell.textContent=fmt(v)+(x===v?' · current':'');
+     if(v===x)row.className='cur';
+     const out=row.insertCell();
+     if(!Number.isFinite(y)||!Number.isFinite(v)){out.textContent='Outside model';continue}
+     out.textContent=fmt(y);const bar=document.createElement('span');bar.className='scale';
+     bar.style.width=(max?100*(Math.abs(y)/max):0)+'%';out.append(bar);
+   }
+   body.replaceChildren(table);
+ }
+ sel.onchange=show;form.addEventListener('input',()=>{body.textContent='Select Calculate to refresh this comparison.'});
+ form.addEventListener('submit',show);form.addEventListener('reset',()=>setTimeout(show,0));show();
+}
+
+if(form&&!document.querySelector('script[src="hub26.js"]')){
+ const skin=document.createElement('link');skin.rel='stylesheet';skin.href='hub26.css';document.head.append(skin);
+ const navigation=document.createElement('script');
+ navigation.src='hub26.js';document.head.append(navigation);
+}
