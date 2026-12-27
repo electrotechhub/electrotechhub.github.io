@@ -15,8 +15,6 @@
    try{localStorage.setItem(key,JSON.stringify(data))}
    catch{if(!$('#eth-warning')){const warning=make('p','Storage unavailable. Changes will only last on this page.');warning.id='eth-warning';$('main').prepend(warning)}}
  }
- const nav=$('header nav');
- if(nav&&!nav.querySelector('[href="dashboard.html"]'))nav.prepend(link('dashboard.html','My dashboard'));
  const bar=()=>make('div','','eth-row');
  const heading=$('main h1');
  const chapter=window.ETH_CHAPTERS?.find(x=>x[0]===path);
@@ -35,7 +33,7 @@
    }
    control('saved','★ Saved','☆ Save');
    if(chapter)control('done','✓ Completed','Mark complete');
-   actions.append(link('dashboard.html','My dashboard →'));
+   actions.append(link((calc?'calculators':project?'projects':'learn')+'.html#bookmarks','Saved items →'));
    heading.after(actions);
    if(chapter){
      const note=make('details','','eth-note');
@@ -57,32 +55,22 @@
    });
    b.before(dl);
  });
- if($('#eth-dash')){
+ if($('#saved,#scores,#erase')){
    function render(){
      read();
-     const chapters=window.ETH_CHAPTERS;
-     const done=new Set(data.done.map(x=>x.path));
-     $('#completed').textContent=chapters.filter(x=>done.has(x[0])).length;
-     $('#savedTotal').textContent=data.saved.length;
-     $('#lastScore').textContent=data.scores.length?data.scores[0].score:'—';
-     const start=data.recent.find(x=>!done.has(x.path));
-     const next=chapters.find(x=>!done.has(x[0]));
-     const go=$('#resume');
-     go.textContent=start?'Continue · '+start.name:next?'Start · '+next[1]:'Review all chapters';
-     go.href=start?.path||next?.[0]||'learn.html';
-     const courses=$('#courses');courses.replaceChildren();
-     let i=0;
-     for(const [subject,n,id] of [['Digital electronics',13,'digital'],['Analog electronics',15,'analog'],['Embedded systems',12,'microcontrollers'],['Communication',18,'communication'],['Optical fiber',21,'optical']]){
-       const part=chapters.slice(i,i+n);i+=n;
-       const val=part.filter(x=>done.has(x[0])).length;
-       const group=make('details',''),summary=make('summary',subject+' · '+val+' / '+n);
-       const meter=Object.assign(make('progress',''),{max:n,value:val});meter.setAttribute('aria-label',subject);
-       group.append(summary);
-       for(const [url,name] of part){const row=bar();row.append(link(url,(done.has(url)?'✓ ':'')+name),link(url+'#hindi','हिन्दी'));group.append(row)}
-       courses.append(group,meter);
+     if($('#completed')){
+       const done=new Set(data.done.map(x=>x.path));
+       $('#completed').textContent=done.size;
+       for(const card of document.querySelectorAll('[data-note]')){
+         const label=card.querySelector('small');
+         const url=card.querySelector('a').getAttribute('href');
+         if(!label.dataset.title)label.dataset.title=label.textContent;
+         label.textContent=label.dataset.title+(done.has(url)?' · ✓ Completed':'');
+       }
      }
+     if(location.hash==='#bookmarks'&&$('#bookmarks'))$('#bookmarks').open=true;
      for(const [k,hint] of [['saved','Use ☆ Save on a calculator, project or chapter.'],['recent','Open a study chapter to keep your place here.'],['scores','Finish a quiz to see your results.']]){
-       const box=$('#'+k);box.replaceChildren();
+       const box=$('#'+k);if(!box)continue;box.replaceChildren();
        if(!data[k].length)box.append(make('p',hint));
        for(const x of data[k]){
          const row=bar();
@@ -95,7 +83,8 @@
        }
      }
    }
-   $('#erase').onclick=()=>{if(confirm('Delete saved items, recent chapters, progress and test history from this browser?')){data={};save();render()}};
+   document.querySelector('#retry')?.addEventListener('click',render);
+   if($('#erase'))$('#erase').onclick=()=>{if(confirm('Delete saved items, recent chapters, progress and test history from this browser?')){data={};save();render()}};
    window.addEventListener('pageshow',render);window.addEventListener('storage',render);render();
  }
  if($('#eth-hindi')){
@@ -116,7 +105,7 @@
  }
  if('serviceWorker' in navigator&&location.protocol!=='file:'){
    navigator.serviceWorker.register('/study-worker.js').catch(()=>{if($('#offline-status'))$('#offline-status').textContent='Offline mode unavailable.'});
-   navigator.serviceWorker.ready.then(()=>{if($('#offline-status'))$('#offline-status').textContent='Available offline · Dashboard, Hindi notes, circuit lab and quiz.'});
+   navigator.serviceWorker.ready.then(()=>{if($('#offline-status'))$('#offline-status').textContent='Available offline · Home, Hindi notes, circuit lab and quiz.'});
  }
  const install=$('#install-app');
  if(install){

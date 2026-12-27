@@ -1,5 +1,5 @@
-const version='eth-study-20261227-1';
-const files=['dashboard.html','hindi-notes.html','circuit-lab.html','quiz.html','hub26.css','hub26.js','assets/style.css','theme.js','theme.css','student.js','chapters.js','quiz-app.js','quiz-bank.js','quiz.css','lab.js','favicon.svg','manifest.webmanifest','app192.png','app512.png'].map(f=>'/'+f);
+const version='eth-study-20261227-2';
+const files=['','index.html','founder.css','hindi-notes.html','circuit-lab.html','quiz.html','hub26.css','hub26.js','assets/style.css','theme.js','theme.css','student.js','chapters.js','quiz-app.js','quiz-bank.js','quiz.css','lab.js','favicon.svg','manifest.webmanifest','app192.png','app512.png'].map(f=>'/'+f);
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith('eth-study-')&&name!==version)await caches.delete(name);
@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{
    catch{
      const cache=await caches.open(version);
      if(item){const hit=await cache.match(url.pathname);if(hit)return hit}
-     return new Response('<!doctype html><meta name="viewport" content="width=device-width"><h1>Offline</h1><p>This page needs a connection.</p><a href="/dashboard.html">Open offline study tools</a>',{headers:{'Content-Type':'text/html; charset=utf-8'},status:503});
+     return new Response('<!doctype html><meta name="viewport" content="width=device-width"><h1>Offline</h1><p>This page needs a connection.</p><a href="/">Open offline study tools</a>',{headers:{'Content-Type':'text/html; charset=utf-8'},status:503});
    }
  })());
 });

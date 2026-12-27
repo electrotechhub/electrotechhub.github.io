@@ -108,7 +108,7 @@ const search=document.getElementById('search'),category=document.getElementById(
 if(typeof module!=='undefined')module.exports=tools;
 
 /* Shared theme preference; works without cookies or external services. */
-(function(){if(typeof document==='undefined')return;const root=document.documentElement,key='eth-theme';let saved=null;try{saved=localStorage.getItem(key)}catch(_){}let theme=saved==='light'||saved==='dark'?saved:'dark';root.dataset.theme=theme;function install(){if(!document.querySelector('.theme-toggle')){const top=document.querySelector('header .top')||document.querySelector('header');if(top){const b=document.createElement('button');b.className='theme-toggle';b.type='button';function refresh(){b.textContent=theme==='dark'?'☀ Day mode':'☾ Night mode';b.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',String(theme==='light'));}refresh();b.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.dataset.theme=theme;try{localStorage.setItem(key,theme)}catch(_){}refresh();});top.appendChild(b);}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();})();
+(function(){if(typeof document==='undefined')return;const root=document.documentElement,key='eth-theme';let saved=null;try{saved=localStorage.getItem(key)}catch(_){}let theme=saved==='light'||saved==='dark'?saved:'light';root.dataset.theme=theme;function install(){if(!document.querySelector('.theme-toggle')){const top=document.querySelector('header .top')||document.querySelector('header');if(top){const b=document.createElement('button');b.className='theme-toggle';b.type='button';function refresh(){b.textContent=theme==='dark'?'☀ Day mode':'☾ Night mode';b.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',String(theme==='light'));}refresh();b.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.dataset.theme=theme;try{localStorage.setItem(key,theme)}catch(_){}refresh();});top.appendChild(b);}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();})();
 
 /* Load shared optional analytics preferences. */
 (function(){if(typeof document==='undefined'||document.getElementById('eth-analytics-loader'))return;const s=document.createElement('script');s.id='eth-analytics-loader';s.src='/analytics.js';s.async=true;document.head.appendChild(s);})();
@@ -133,7 +133,7 @@ if(typeof module!=='undefined')module.exports=tools;
  if(typeof document==='undefined'||document.getElementById('eth-student'))return;
  window.addEventListener('beforeinstallprompt',event=>{window.ethPrompt=event});
  const load=(name,id)=>{const script=document.createElement('script');script.src='/'+name;script.async=false;script.id=id;document.head.append(script)};
- if(/\/(study-|analog-|mcu-|comm-|optical-|dashboard\.html)/.test(location.pathname))load('chapters.js','eth-notes');
+ if(/\/(study-|analog-|mcu-|comm-|optical-)/.test(location.pathname))load('chapters.js','eth-notes');
  function ready(){load('student.js','eth-student')}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();

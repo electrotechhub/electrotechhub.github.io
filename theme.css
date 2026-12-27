@@ -33,3 +33,9 @@ html[data-theme="light"] body{background:#f3f7fa;color:#15283b}html[data-theme="
 .desk .btn[hidden]{display:none}
 @media(max-width:600px){.eth-metrics{gap:6px}.eth-metrics div{font-size:13px;padding:6px}.desk .card{padding:16px}}
 @media print{.eth-action{display:none}}
+section[aria-label="Analytics preferences"]{max-width:830px!important;display:flex;align-items:center;gap:14px;padding:12px 16px!important;border-color:#44618c!important;background:#122343!important;box-shadow:0 4px 18px #09234b28!important}
+section[aria-label="Analytics preferences"] strong{display:none}
+section[aria-label="Analytics preferences"] p{margin:0!important;color:#edf5ff!important;font-size:13px;line-height:1.45}
+section[aria-label="Analytics preferences"] div{flex-shrink:0}
+section[aria-label="Analytics preferences"] button{background:#223961!important;padding:9px 12px!important;min-height:42px}
+@media(max-width:800px){section[aria-label="Analytics preferences"]{display:block;padding:10px 12px!important;bottom:6px!important}section[aria-label="Analytics preferences"] div{margin-top:7px}section[aria-label="Analytics preferences"] button{flex:1;font-size:13px!important;padding:6px 3px!important}}

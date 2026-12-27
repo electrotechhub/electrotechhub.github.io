@@ -2,7 +2,7 @@
   "name": "Electro Tech Hub",
   "short_name": "Electro Hub",
   "id": "/",
-  "start_url": "/dashboard.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "theme_color": "#132236",

@@ -2,6 +2,40 @@
  const $ = q => document.querySelector(q);
  const make = (tag, label) => Object.assign(document.createElement(tag), {textContent:label});
  const nav = $('header nav'), menu = make('button','Menu ☰');
+ const extras=make('details','');
+ extras.className='nav-more';
+ const summary=make('summary','More');
+ const sub=make('div','');
+ extras.append(summary,sub);
+ for(const a of [...nav.children]){
+   if(['founder.html','contact.html','about.html','pcb.html'].includes(a.getAttribute('href')))sub.append(a);
+ }
+ nav.append(extras);
+ const compact=matchMedia('(max-width:1019px)');
+ function setNav(){extras.open=compact.matches}
+ compact.addEventListener('change',setNav);setNav();
+
+ document.addEventListener('click',e=>{if(!compact.matches&&!extras.contains(e.target))extras.open=false});
+ document.addEventListener('keydown',e=>{if(!compact.matches&&e.key==='Escape'&&extras.open){extras.open=false;summary.focus()}});
+ const brand=$('header .brand');
+ if(brand)brand.innerHTML='<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#235de1"/><path fill="white" d="M18 4 7 18h8l-1 10 11-15h-8z"/></svg> Electro <span>Tech Hub</span>';
+ const trace=$('#trace');
+ if(trace){
+   const options=[...document.querySelectorAll('.scope button')];
+   function draw(k){
+     const points=[];
+     for(let x=0;x<=420;x++){
+       const t=x/210, s=Math.sin(2*Math.PI*t);
+       const a=k===0?s:k===1?(t%1<.5?1:-1):2*Math.asin(s)/Math.PI;
+       points.push((x?'L':'M')+x+' '+(86-60*a).toFixed(2));
+     }
+     trace.setAttribute('d',points.join(''));
+     trace.ownerSVGElement.setAttribute('aria-label','Two periods of a '+options[k].textContent.toLowerCase()+' wave');
+     options.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+   }
+   options.forEach((b,i)=>b.onclick=()=>draw(i));draw(0);
+ }
+
  nav.id='sections';
  menu.className='menu';
  menu.setAttribute('aria-controls',nav.id);

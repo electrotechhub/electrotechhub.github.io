@@ -57,8 +57,8 @@
     panel = document.createElement('section');
     panel.setAttribute('role','region'); panel.setAttribute('aria-label','Analytics preferences');
     panel.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;max-width:560px;margin:0 auto;z-index:9999;background:#102438;color:#f1f7ff;border:1px solid #53738c;border-radius:12px;padding:16px;box-shadow:0 6px 28px #0006;font:14px/1.5 system-ui,sans-serif;box-sizing:border-box;max-height:70vh;overflow:auto;';
-    const h = document.createElement('strong'); h.textContent='Optional website analytics'; panel.appendChild(h);
-    const p = document.createElement('p'); p.textContent='We use Google Analytics to understand how visitors use our learning resources. Analytics cookies are optional. You can decline and use every website feature. '; p.style.margin='8px 0 12px';
+    const h = document.createElement('strong'); h.textContent='Optional analytics'; panel.appendChild(h);
+    const p = document.createElement('p'); p.textContent='Allow Google Analytics cookies to measure site usage? All tools work either way. '; p.style.margin='8px 0 12px';
     const link=document.createElement('a');link.href='/privacy.html';link.textContent='Privacy policy';link.style.color='#8eead7';p.appendChild(link);panel.appendChild(p);
     const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px;';
     actions.appendChild(makeButton('Accept analytics',()=>{save('allow');close();start();}));
