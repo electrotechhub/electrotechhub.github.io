@@ -33,6 +33,7 @@
    field.oninput();
    return;
  }
+ if(!$('#study-count,#project-count,#count'))return;
  const field=$('main input[type=search]'), filters=[...document.querySelectorAll('main select')];
  const count=$('#study-count,#project-count,#count'), reset=make('button','Clear filters');
  reset.className='reset';count.after(reset);

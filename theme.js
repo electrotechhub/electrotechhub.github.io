@@ -34,3 +34,12 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLinkedIn,{once:true});else addLinkedIn();
 })();
 
+
+;(()=>{
+ if(typeof document==='undefined'||document.getElementById('eth-student'))return;
+ window.addEventListener('beforeinstallprompt',event=>{window.ethPrompt=event});
+ const load=(name,id)=>{const script=document.createElement('script');script.src='/'+name;script.async=false;script.id=id;document.head.append(script)};
+ if(/\/(study-|analog-|mcu-|comm-|optical-|dashboard\.html)/.test(location.pathname))load('chapters.js','eth-notes');
+ function ready(){load('student.js','eth-student')}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+})();

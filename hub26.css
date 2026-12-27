@@ -34,7 +34,7 @@ main select,main input{font-size:16px;min-height:48px;max-width:100%}
 #count,#study-count{display:inline-block;margin:0 16px 12px 0}
 .reset{margin-bottom:14px;justify-self:start}
 .project-filter .reset{margin:0}
-@media(max-width:1160px){
+@media(max-width:1300px){
  header .top{justify-content:flex-start;gap:10px}
  header .brand{margin-right:auto}
  .menu{display:block;order:2}
@@ -58,3 +58,7 @@ main select,main input{font-size:16px;min-height:48px;max-width:100%}
  .top .menu{font-size:13px;padding:6px}
  header .top{padding-inline:10px;gap:5px}
 }
+
+@media(min-width:1301px){header nav{gap:11px}header nav a{font-size:13px}}
+@media(max-width:650px){.quiz #config .grid{grid-template-columns:minmax(0,1fr)}.quiz fieldset,.quiz label{min-width:0}.quiz .card{overflow-wrap:anywhere}}
+.eth-shortcuts{margin:0 0 16px;gap:10px 22px}
