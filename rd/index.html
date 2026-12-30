@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WD5MohKX2x7yLPE81HsY4Bgf9ZP/bhwlgC7hkmzsAZ4='; style-src 'unsafe-inline'; connect-src https://electrotechhub-rd.pages.dev; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>AgriTech R&D | Electro Tech Hub</title><style>
+<!doctype html><html lang="en"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PXKBt9bzfqiwnOEKsjbUxkCAMGklZ4h1FYxFtUYbhMM='; style-src 'unsafe-inline'; connect-src https://electrotechhub-rd.pages.dev; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>AgriTech R&D | Electro Tech Hub</title><style>
 *{box-sizing:border-box}body{margin:0;color:#14283a;background:#f3f6fa;font:16px/1.55 system-ui}header{background:#132236;color:white}header div,main{width:min(1060px,93%);margin:auto}header div,nav,.line{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header div{padding:18px 0}a{color:#1552ac}header a{color:white;text-decoration:none;font-weight:750}span{color:#69dccc}main{padding:26px 0 80px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,39px);letter-spacing:-1px;line-height:1.18}h2{font-size:21px}small{font-size:14px;color:#536579}article,details,.panel{background:white;border-radius:16px;padding:20px;margin:12px 0;border:1px solid #dce4ef;overflow-wrap:anywhere}button,input,textarea,select{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #c6d2df;max-width:100%;background:white;color:#132236}input,textarea,select{width:100%;display:block;margin:5px 0 16px}button{cursor:pointer;font-weight:650}button.primary,button.active{background:#1554b6;color:white;border-color:transparent}button:disabled{opacity:.5}nav{justify-content:flex-start;gap:6px;margin:20px 0}nav button{font-size:14px;padding:9px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}.grid article{margin:0}.big{display:block;font-size:29px}.login{max-width:465px;margin:3vh auto;padding:26px;box-shadow:0 14px 46px #163d7310;border-top:5px solid #118775}.login button{width:100%;margin-top:9px}.tag{font-size:13px;letter-spacing:1px;font-weight:800;text-transform:uppercase;color:#087064;margin-bottom:10px}summary{cursor:pointer;font-weight:700}#msg:not(:empty){position:sticky;top:4px;background:#ffedbf;padding:12px;border-radius:10px;z-index:2;overflow-wrap:anywhere}progress{width:100%;accent-color:#118775}input[type=radio]{width:auto;display:inline;margin:10px}label{display:block}pre{font:inherit;white-space:pre-wrap;word-break:break-word}details p{margin-top:12px}#bar{font-size:14px}header button{font-size:13px;padding:7px 10px}code{user-select:all;overflow-wrap:anywhere}button:hover{filter:brightness(.94)}
 </style><header><div><a href="https://electrotechhub.github.io/">⚡ Electro <span>Tech Hub</span></a><section id="bar">AgriTech R&D</section></div></header><main><div id="msg" role="status"></div><div id="root">Opening workspace…</div></main><script>(function app(){
 if(window.top!==window.self)return;
@@ -49,25 +49,106 @@ return html}
 async function checkAccess(){if(data&&!document.hidden)try{await api('checkSession')}catch{}}
 setInterval(checkAccess,60000)
 document.addEventListener('visibilitychange',checkAccess)
+let period='Weekly',who='',focusDate=''
+function workbook(sheets){
+let enc=new TextEncoder(),p=[],d=[],offset=0,ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',main=ns+'spreadsheetml/2006/main',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+function bin(...nums){return Uint8Array.from(nums.flatMap(x=>[x,x>>>8]))}
+function add(path,s){
+let n=enc.encode(path),a=enc.encode(s),c=-1
+for(let v of a){c^=v;for(let i=0;i<8;i++)c=(c>>>1)^(c&1?0xedb88320:0)}
+let l=a.length,h=bin(20,0,0,0,33,~c,~c>>>16,l,l>>>16,l,l>>>16,n.length,0)
+p.push(bin(0x4b50,0x0403),h,n,a)
+d.push(bin(0x4b50,0x0201,20),h,bin(0,0,0,0,0,offset,offset>>>16),n)
+offset+=30+n.length+l
+}
+let types='<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/xl/workbook.xml" ContentType="'+mime+'sheet.main+xml"/>'
+let links='<Relationships xmlns="'+ns+'package/2006/relationships">',rels=links,book='<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets>'
+add('_rels/.rels',links+'<Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+sheets.forEach(([name,rows],k)=>{
+let id='rId'+(k+1),path='worksheets/sheet'+(k+1)+'.xml'
+types+='<Override PartName="/xl/'+path+'" ContentType="'+mime+'worksheet+xml"/>'
+rels+='<Relationship Id="'+id+'" Type="'+rel+'/worksheet" Target="'+path+'"/>'
+book+='<sheet name="'+name+'" sheetId="'+(k+1)+'" r:id="'+id+'"/>'
+let body='<worksheet xmlns="'+main+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'
+rows[0].forEach((x,i)=>{body+='<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(65,rows.reduce((w,r)=>Math.max(w,String(r[i]).length+3),14))+'" customWidth="1"/>'})
+body+='</cols><sheetData>'
+rows.forEach((r,i)=>{
+body+='<row r="'+(i+1)+'">'
+r.forEach((v,j)=>{
+body+='<c r="'+String.fromCharCode(65+j)+(i+1)+'" '
+body+=typeof v==='number'?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t xml:space="preserve">'+esc(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'')+'</t></is>'
+body+='</c>'
+})
+body+='</row>'
+})
+add('xl/'+path,body+'</sheetData><autoFilter ref="A1:'+String.fromCharCode(64+rows[0].length)+rows.length+'"/></worksheet>')
+})
+add('[Content_Types].xml',types+'</Types>')
+add('xl/workbook.xml',book+'</sheets></workbook>')
+add('xl/_rels/workbook.xml.rels',rels+'</Relationships>')
+let count=sheets.length+4,len=d.reduce((n,a)=>n+a.length,0)
+return new Blob([...p,...d,bin(0x4b50,0x0605,0,0,count,count,len,len>>>16,offset,offset>>>16,0)],{type:mime+'sheet'})
+}
+function monitorPanel(){
+const m=data.monitor
+if(!m){$('view').innerHTML='Refresh to load monitoring.';return}
+let dt=focusDate||m.today,date=new Date(dt+'T00:00:00Z'),shift=n=>new Date(+date+n*86400000).toISOString().slice(0,10),start=dt,end=dt
+if(period==='Weekly'){let w=(date.getUTCDay()+6)%7;start=shift(-w);end=shift(6-w)}
+if(period==='Monthly'){start=dt.slice(0,8)+'01';end=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).toISOString().slice(0,10)}
+if(period==='All time'){start='0000-01-01';end='9999-12-31'}
+const range=period==='All time'?period:start===end?start:start+' to '+end
+const summary=[['ID','Member','Period','Present','Absent','4h+ days','Hours logged','Approved hours','All hours','Pending reviews','Changes requested','Done in period','Pending at end','Initial /50','Score %','Last login IST','Access now']],logs=[['ID','Member','Date','Day','Hours','Attendance','Work','Review','Feedback','Reviewed IST','Evidence']],tasks=[['ID','Member','Task','Status at end','Last change IST']]
+const time=t=>t?new Date(t+19800000).toISOString().slice(0,16).replace('T',' '):'No record',sum=a=>+a.reduce((s,l)=>s+l.h,0).toFixed(2)
+let states=new Map()
+for(let e of m.events)if(e.dt<=end)states.set(e.task,e)
+let reports=[],cards=data.people.filter(p=>!who||who===p.id).map(p=>{
+let id=p.id,head=[p.loginId,p.name],all=data.logs.filter(l=>l.uid===id),ls=all.filter(l=>l.dt>=start&&l.dt<=end).sort((a,b)=>a.dt.localeCompare(b.dt))
+let score=data.scores.find(s=>s.uid===id)?.score,last=time(m.logins.find(s=>s.uid===id)?.last_at),present=ls.filter(l=>l.h>0).length,met=ls.filter(l=>l.h>=4).length,approved=sum(ls.filter(l=>l.review==='Approved')),pending=ls.filter(l=>l.review==='Pending').length,changes=ls.filter(l=>l.review==='Changes requested').length
+let done=0,open=0,details=''
+for(let t of data.items.filter(t=>t.kind==='Task'&&t.uid===id)){
+let e=states.get(t.id)
+if(!e||e.status==='Done'&&e.dt<start)continue
+if(e.status==='Done')done++;else open++
+tasks.push([...head,t.body,e.status,e.dt])
+details+=`<p>${esc(e.status)} · ${e.dt}</p><pre>${esc(t.body)}</pre>`
+}
+summary.push([...head,range,present,ls.length-present,met,sum(ls),approved,sum(all),pending,changes,done,open,score??'',score==null?'':score*2,last,p.status])
+let max=Math.max(4,...ls.map(l=>l.h))
+let graph=ls.map(l=>{
+logs.push([...head,l.dt,l.day,l.h,l.h?'Present':'Absent',l.report,l.review,l.note,time(l.reviewed_at),l.attached?'Yes':'No'])
+reports.push({l,p})
+return `<div>${l.dt} · ${l.h?l.h+' h':'Absent'}<div style="background:#8998aa33;height:8px;margin:4px 0 10px"><div style="height:100%;width:${100*l.h/max}%;background:${l.h>=4?'#14a988':'#df9635'}"></div></div></div>`
+}).join('')
+return `<article><small>${p.loginId} · ${esc(p.status)}</small><h2>${esc(p.name)}</h2><small>Last login IST · ${last}</small><p><b class=big>${sum(ls)} h</b> logged · ${approved} h approved</p><small>${sum(all)} h all time</small><p>${ls.length?`${present} present · ${ls.length-present} absent · ${met} days at 4h+`:'No attendance entry'}</p><p>${pending} awaiting review · ${changes} changes requested</p><p>Initial assessment · ${score==null?'Pending':score+' / 50 ('+score*2+'%)'}</p><details><summary>Tasks · ${done} done · ${open} pending</summary>${details||'No tasks'}</details><details open><summary>Daily hours</summary>${graph||'No logs in this period'}</details></article>`
+}).join('')
+let options=arr=>arr.map(([v,t,selected])=>`<option value="${v}" ${selected?'selected':''}>${esc(t)}</option>`).join('')
+$('view').innerHTML=`<h2>Team monitoring</h2><div class=grid><label>Member<select id=who><option value="">All members</option>${options(data.people.map(p=>[p.id,p.loginId+' · '+p.name,p.id===who]))}</select></label><label>Report<select id=period>${options(['Daily','Weekly','Monthly','All time'].map(x=>[x,x,x===period]))}</select></label><label>Date in period (IST)<input id=refdate type=date min="1900-01-01" max="9998-12-31" value="${dt}" ${period==='All time'?'disabled':''}></label></div><p>${range} · <button class=primary id=xlsx>Download Excel</button></p><small>Hours and attendance come from daily logs. Tasks show completions during the period and pending work at its end. Login and assessment show the latest available record.</small><div class=grid>${cards}</div><h2>Daily reports · ${reports.filter(r=>r.l.review==='Pending').length} pending</h2>`+ (reports.sort((a,b)=>(b.l.review==='Pending')-(a.l.review==='Pending')||b.l.dt.localeCompare(a.l.dt)).map(({l,p})=>`<article><b>${esc(p.name)} · ${l.dt} · Day ${l.day} · ${l.h} h</b><pre>${esc(l.report)}</pre>${l.attached?`<button data-download=${l.uid} data-d=${l.day}>Download evidence</button>`:''}<p>${esc(l.review)} ${l.reviewed_at?time(l.reviewed_at)+' IST':''}</p><form id="review${l.uid}_${l.day}"><input type=hidden name=id value="${l.uid}"><input type=hidden name=day value="${l.day}"><input type=hidden name=rev value="${l.rev}"><label>Decision<select name=state required><option value="">Choose decision</option><option>Approved</option><option>Changes requested</option></select></label><label>Feedback (required for changes)<textarea name=note maxlength=400>${esc(l.note)}</textarea></label><button class=primary>Save review</button></form></article>`).join('')||'No reports in this period.')
+$('who').onchange=e=>{who=e.target.value;monitorPanel()}
+$('period').onchange=e=>{period=e.target.value;monitorPanel()}
+$('refdate').onchange=e=>{if(e.target.validity.valid&&e.target.value){focusDate=e.target.value;monitorPanel()}}
+$('xlsx').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(workbook([['Summary',summary],['Daily reports',logs],['Tasks',tasks]]));a.download='ETH-'+range+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+}
 function draw(){
 const {people,logs,items,plan,quiz,scores}=data,mine=logs.filter(l=>l.uid===me.id),name=id=>esc(people.find(p=>p.id===id).name),tasks=items.filter(t=>t.kind==='Task'&&t.uid===me.id),score=scores.find(s=>s.uid===me.id),total=ls=>+ls.reduce((a,l)=>a+l.h,0).toFixed(2)
 $('bar').innerHTML=`${esc(me.loginId||me.id)} &nbsp; <button id=logout>Sign out</button>`
-let tabs=['Overview','Training','Daily log','Tasks','Projects','Assessment','Team']
+let tabs=['Overview',...(admin?['Monitoring']:[]),'Training','Daily log','Tasks','Projects','Assessment','Team']
 root.innerHTML=`<div class=tag>Achaurasiya AgriTech R&D</div><h1>${esc(me.name)}</h1><small>${esc(me.role)}</small><nav>${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'active':''}">${t}</button>`).join('')}<button id=refresh>Refresh</button></nav><section id=view></section>`
 const cards=k=>items.filter(t=>t.kind===k).map(t=>`<article><small>${k==='Notice'?'Team notice':name(t.uid)+' · '+esc(t.status)}</small><pre>${esc(t.body)}</pre>${k!=='Notice'&&(admin||t.uid===me.id)?`<select aria-label="Update status" data-item="${t.id}">${['Open','In progress','Done'].map(a=>`<option ${t.status===a?'selected':''}>${a}</option>`).join('')}</select>`:''}</article>`).join('')||`<p>No ${k.toLowerCase()}s yet.</p>`
 const add=k=>admin?`<form class=panel id=add><input type=hidden name=kind value="${k}">${k==='Notice'?'<input type=hidden name=id value=M01>':`<label>Assign to<select name=id>${people.filter(p=>p.status==="Active").map(p=>`<option value=${p.id}>${name(p.id)}</option>`).join('')}</select></label>`}<label>${k}<textarea required maxlength=600 name=body></textarea></label><button class=primary>Add ${k.toLowerCase()}</button></form>`:''
 let page=''
 if(tab==='Overview')page=`<div class=grid>${[['Hours logged',total(mine)],['Days with 4+ hours',mine.filter(l=>l.h>=4).length],['Tasks done',tasks.filter(t=>t.status==='Done').length+' / '+tasks.length],['Initial test',score?score.score+' / 50':'Pending']].map(([a,b])=>`<article><small>${a}</small><b class=big>${b}</b></article>`).join('')}</div><article><h2>Training progress</h2>${mine.filter(l=>l.h>0).length} of 90 proposed days attended<progress max=90 value=${mine.filter(l=>l.h>0).length}></progress><small>Daily target 4 hours. Confirm the start date with your team.</small></article><h2>Notice board</h2>${add('Notice')}${cards('Notice')}`
 if(tab==='Training')page='<h2>Proposed 90-day syllabus</h2><p>Use the <a href="https://electrotechhub.github.io/learn.html">study notes</a> and <a href="https://electrotechhub.github.io/circuit-lab.html">circuit lab</a> alongside each practical.</p>'+plan.map(([a,b,c],i)=>`<details><summary>Day ${i+1} · ${esc(b)}</summary><p>${esc(a)}</p><b>Practical</b><p>${esc(c)}</p><button data-day=${i+1}>Open day log</button></details>`).join('')
-if(tab==='Daily log')page=`<form class=panel id=log><h2>Attendance & practical report</h2><label>Training day<input type=number name=day min=1 max=90 required></label><label>Actual date<input type=date name=dt required></label><label>Hours worked (0 for absence)<input type=number step=.01 name=h min=0 max=24 required></label><label>Work, results or reason for absence<textarea rows=4 maxlength=2000 name=report required></textarea></label><label>Optional PDF, JPG or PNG up to 580 KB<input name=file type=file accept="application/pdf,image/jpeg,image/png"></label><button class=primary>Save day log</button></form><h2>${admin?'Team':'My'} records</h2>`+logs.map(l=>`<article><b>${name(l.uid)} · Day ${l.day}</b><p>${l.dt} · ${l.h} h · ${!l.h?'Absent':l.h<4?'Below target':'Target met'}</p><pre>${esc(l.report)}</pre>${l.attached?`<button data-download=${l.uid} data-d=${l.day}>Download evidence</button>`:''}${l.uid===me.id?`<button data-day=${l.day}>Edit day</button>`:''}</article>`).join('')
+if(tab==='Daily log')page=`<form class=panel id=log><h2>Attendance & practical report</h2><label>Training day<input type=number name=day min=1 max=90 required></label><label>Actual date<input type=date name=dt required></label><label>Hours worked (0 for absence)<input type=number step=.01 name=h min=0 max=24 required></label><label>Work, results or reason for absence<textarea rows=4 maxlength=2000 name=report required></textarea></label><label>Optional PDF, JPG or PNG up to 580 KB<input name=file type=file accept="application/pdf,image/jpeg,image/png"></label><button class=primary>Save day log</button></form><h2>${admin?'Team':'My'} records</h2>`+logs.map(l=>`<article><b>${name(l.uid)} · Day ${l.day}</b><p>${l.dt} · ${l.h} h · ${!l.h?'Absent':l.h<4?'Below target':'Target met'}</p><pre>${esc(l.report)}</pre>${l.attached?`<button data-download=${l.uid} data-d=${l.day}>Download evidence</button>`:''}<p>Review · ${esc(l.review||'Pending')}</p><pre>${esc(l.note||'')}</pre>${l.uid===me.id?`<button data-day=${l.day}>Edit day</button>`:''}</article>`).join('')
 if(tab==='Tasks'||tab==='Projects'){let k=tab.slice(0,-1);page=`<h2>${tab}</h2>`+add(k)+cards(k)}
 if(tab==='Assessment')page=score?`<article><h2>Initial assessment</h2><b class=big>${score.score} / 50</b><p>Review practical skills separately with the team.</p></article>`:`<form id=quiz><h2>Initial assessment</h2>10 questions · 5 marks each · First submission counts.${quiz.map(([q,...opts],i)=>`<article><b>${i+1}. ${q}</b>${opts.map((a,j)=>`<label><input type=radio name=q${i} value=${j} required>${a}</label>`).join('')}</article>`).join('')}<button class=primary>Submit answers</button></form>`
 if(tab==='Team')page=teamPanel()
+if(admin&&tab==='Monitoring'){monitorPanel();return}
 $('view').innerHTML=page
 }
 const run=fn=>async e=>{e.preventDefault();$('msg').textContent='';try{await fn(e)}catch(err){$('msg').textContent=err.message}}
 document.addEventListener('submit',run(async e=>{
 let f=e.target,o=Object.fromEntries(new FormData(f)),a=f.getAttribute('id')
+if(a&&a.startsWith('review')){await api('review',{...o,rev:+o.rev,day:+o.day});await refresh();$('msg').textContent='Review saved.';return}
 if(a==='newMember'){
 let added=await api('createMember',o);await refresh();$('msg').textContent=added.loginId+' added. Open Change role or reset password to create a private code.';return}
 if(a.startsWith('role')){await api('role',o);await refresh();$('msg').textContent='Role updated.';return}
